@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #F2EDE3;
+  --color-alabaster: #FAF6EE;
+  --color-sandstone: #D8C5A8;
+  --color-kerala-green: #526044;
+  --color-terracotta: #873F2D;
+  --color-coconut: #33291F;
+  --color-coconut-muted: #655647;
+  --color-gold: #B18A55;
+
+  --color-midnight-teal: #061D20;
+  --color-forest-green: #102C27;
+  --color-antique-gold: #C7A46A;
+  --color-champagne: #E4CDA5;
+  --color-soft-ivory: #F5EFE3;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #F2EDE3;
+    color: #33291F;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #873F2D;
+    outline-offset: 3px;
+  }
+}
+
+.plate-stage-shadow {
+  filter: drop-shadow(0 28px 42px rgba(51, 41, 31, 0.22))
+    drop-shadow(0 10px 18px rgba(135, 63, 45, 0.1));
+}
+
+.thumb-plate-shadow {
+  filter: drop-shadow(0 8px 14px rgba(51, 41, 31, 0.16));
+}
+
+/* Hide scrollbars cleanly while keeping smooth horizontal thumbnail scroll on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 3D Physical Card Architecture */
+.kck-perspective-stage {
+  perspective: 1450px;
+  perspective-origin: 50% 46%;
+}
+
+.kck-preserve-3d {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.kck-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(0deg) translateZ(1px);
+}
+
+.kck-face-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg) translateZ(1px);
+}
+
+.kck-card-sheen {
+  background: radial-gradient(
+    280px circle at var(--glow-x, 50%) var(--glow-y, 26%),
+    rgba(255, 252, 244, 0.34),
+    rgba(177, 138, 85, 0.1) 44%,
+    transparent 74%
+  );
+}
+
+.polaroid-card-shadow {
+  box-shadow:
+    0 20px 38px -14px rgba(51, 41, 31, 0.24),
+    0 8px 16px -6px rgba(51, 41, 31, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
